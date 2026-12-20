@@ -16,4 +16,7 @@ I dati discografici rimandano a [DM Archives](https://archives.depechemode.com/)
 Le versioni WebP sono ridimensionate e mantengono le rispettive licenze.
 
 ## Manutenzione
-Aprire web/index.html o eseguire `python3 -m http.server 8000 --directory web`. I file HTML sono statici. Aggiornare anche web/search.js quando cambiano le schede. Netlify pubblica la directory web dal ramo main senza compilazione.
+Aprire web/index.html o eseguire `python3 -m http.server 8000 --directory web`. I file HTML sono statici. Aggiornare anche web/search.js quando cambiano le schede. Netlify pubblica la directory web dal ramo main dopo i controlli automatici.
+
+## Qualità del codice
+Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `python3 scripts/verify.py` e `node --check web/search.js`. Un errore interrompe il nuovo deploy. Le verifiche visive, editoriali e dei collegamenti esterni restano separate.
