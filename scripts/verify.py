@@ -64,22 +64,23 @@ def verify(root):
                 if url.fragment and unquote(url.fragment) not in docs[target].ids:
                     errors.append(f"{path.name} — ancora mancante {ref}")
 
-    directory = docs[root / "siti.html"]
-    for domain, expected in ((".netlify.app", 17), (".github.io", 13)):
-        links = [u for u in directory.refs if (urlsplit(u).hostname or "").endswith(domain)]
-        if len(links) != expected or len(set(links)) != expected:
-            errors.append(f"Directory — attesi {expected} indirizzi distinti su {domain}")
+    official = {
+        "https://www.depechemode.com/",
+        "https://archives.depechemode.com/",
+        "https://www.depechemodeboxsets.com/",
+    }
+    if root / "siti.html" in docs:
+        errors.append("La vecchia directory non deve essere pubblicata")
     for path, doc in docs.items():
         if doc.refs.count("search.js") != 1:
             errors.append(f"{path.name} — script di ricerca assente o duplicato")
-        for category in ("musica", "identita", "fotografia", "design", "attribuzioni"):
-            if f"siti.html#{category}" not in doc.refs:
-                errors.append(f"{path.name} — categoria mancante {category}")
+        if "siti-ufficiali" not in doc.ids or any(doc.refs.count(url) < 2 for url in official):
+            errors.append(f"{path.name} — collegamenti ufficiali incompleti")
 
     gallery = docs[root / "fotografie.html"]
     photos = {ref for ref in gallery.refs if ref.endswith(".webp")}
-    if len(photos) != 40 or "gallery.js" not in gallery.refs:
-        errors.append("Attese 40 immagini distinte e visualizzatore fotografico")
+    if len(photos) != 46 or "gallery.js" not in gallery.refs:
+        errors.append("Attese 46 immagini distinte e visualizzatore fotografico")
     for filename in sorted(photos):
         if filename not in docs[root / "crediti.html"].refs:
             errors.append(f"Credito mancante per {filename}")
@@ -112,8 +113,8 @@ def verify(root):
     source = (root / "search.js").read_text(encoding="utf-8")
     entries, _ = json.JSONDecoder().raw_decode(source.split("const entries=", 1)[1].lstrip())
     indexed = [root / row[1] for row in entries]
-    if len(docs) != 177 or len(indexed) != 168 or len(set(indexed)) != 168:
-        errors.append(f"Attese 177 pagine e 168 schede distinte, trovate {len(docs)} e {len(set(indexed))}")
+    if len(docs) != 176 or len(indexed) != 167 or len(set(indexed)) != 167:
+        errors.append(f"Attese 176 pagine e 167 schede distinte, trovate {len(docs)} e {len(set(indexed))}")
     for path in set(indexed) - docs.keys():
         errors.append(f"Risultato di ricerca inesistente {path.name}")
     if errors:

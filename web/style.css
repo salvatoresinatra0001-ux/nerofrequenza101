@@ -113,7 +113,7 @@ article,footer{overflow-wrap:anywhere}
 h1,h2{letter-spacing:-.052em;line-height:1.05;margin:.32em 0 .6em;overflow-wrap:anywhere;text-wrap:balance}
 h1{font:700 clamp(44px,6.1vw,108px)/1.08 Oswald,sans-serif;letter-spacing:-.032em}
 h2{font-size:clamp(29px,3vw,56px);margin-top:1.4em}
-article p,.news p,#rete .lead,#attribuzioni p{font:clamp(21px,1.86vw,32px)/1.5 Georgia,serif;max-width:58ch}
+article p,.news p{font:clamp(21px,1.86vw,32px)/1.5 Georgia,serif;max-width:58ch}
 aside,footer{border-block:1px solid var(--l);margin-block:44px;padding-block:28px;font-size:15px;line-height:1.65}
 .news{padding:clamp(22px,3vw,54px);background:var(--panel);border:0;margin-bottom:8px}
 .news h2{margin-top:.45em}
@@ -129,20 +129,6 @@ footer p{max-width:84ch;color:var(--soft)}
 .rights li{margin:16px 0}
 .print{margin:40px 0}
 .print .card{margin-top:16px}
-#rete section{padding-top:48px;margin-top:30px;border-top:1px solid var(--l)}
-#rete h2{margin:12px 0 32px}
-.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5%;margin-bottom:30px}
-#rete .project{margin:0;display:flex;flex-direction:column;border-top:2px solid var(--fg);padding-top:16px}
-.project h3{margin:0;font:600 clamp(24px,2vw,32px)/1.12 Arial;letter-spacing:-.04em;color:var(--fg)}
-.project p{font:18px/1.5 Georgia;margin:14px 0}
-.project .by{font:14px/1.5 Arial;margin:0 0 22px}
-.project>div{margin-top:auto}
-.project .site{font-size:17px;padding:12px 0;color:var(--r);border-block:1px solid var(--l)}
-.project .site+.site{border-top:0}
-.project .site:hover{text-decoration:underline}
-.site code,.site span{color:var(--fg);font-size:13px;display:block;margin-top:6px;overflow-wrap:anywhere}
-#rete section>a{text-decoration:underline;text-underline-offset:4px}
-.site{display:block;text-decoration:none}
 @media(min-width:1051px) and (max-width:1180px){
   :root{--gutter:3.5vw}nav{gap:16px;font-size:13px}
 }
@@ -159,7 +145,6 @@ footer p{max-width:84ch;color:var(--soft)}
   .copy p{font-size:16px}
   .actions a{padding:0 16px}
   .section-title h2{gap:11px}
-  .shelf{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
   :root{--gutter:5vw}
@@ -197,7 +182,6 @@ footer p{max-width:84ch;color:var(--soft)}
   .card small{flex-basis:26%}
   .card{font-size:20px;gap:12px}
   .links{font-size:14px}
-  .site code{font-size:12px}
   article h1{font-size:clamp(34px,10vw,50px)}
   .news{padding:22px}
 }

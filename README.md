@@ -1,10 +1,10 @@
 # Nerofrequenza 101
-Nerofrequenza 101 — Archivio italiano indipendente sui Depeche Mode, a cura di Salvatore Sinatra. 177 pagine con otto sezioni storiche, archivio dei singoli e galleria HD con discografia, guide all’ascolto, formazione, storia, cinema, suono e concerti. Fotografie live con licenze Creative Commons, ricerca locale e tema chiaro/scuro. Sito statico HTML, CSS e JavaScript su Netlify.
+Nerofrequenza 101 — Archivio italiano indipendente sui Depeche Mode, a cura di Salvatore Sinatra. 176 pagine con otto sezioni storiche, archivio dei singoli e galleria HD con discografia, guide all’ascolto, formazione, storia, cinema, suono e concerti. Fotografie live con licenze Creative Commons, ricerca locale e tema chiaro/scuro. Sito statico HTML, CSS e JavaScript su Netlify.
 
 [Visita il sito](https://nerofrequenza101.netlify.app/)
 
 ## Contenuti
-La homepage e gli otto indici originali collegano 168 pagine ricercabili. Oltre alle 92 schede iniziali, il sito include un indice dei singoli, cinque capitoli per decennio, 64 schede con 188 edizioni selezionate, quattro pagine fotografiche, la directory e il colophon. Le 27 edizioni discografiche comprendono 15 album di studio e 12 raccolte, remix e dischi dal vivo. Completano l’archivio 30 guide ai brani, sette capitoli storici, cinque profili, otto saggi visivi, dieci voci sul suono e cinque schede live.
+La homepage e gli otto indici originali collegano 167 pagine ricercabili. Oltre alle 92 schede iniziali, il sito include un indice dei singoli, cinque capitoli per decennio, 64 schede con 188 edizioni selezionate, quattro pagine fotografiche e il colophon. Le 27 edizioni discografiche comprendono 15 album di studio e 12 raccolte, remix e dischi dal vivo. Completano l’archivio 30 guide ai brani, sette capitoli storici, cinque profili, otto saggi visivi, dieci voci sul suono e cinque schede live.
 
 ## Redazione e fonti
 I dati discografici rimandano a [DM Archives](https://archives.depechemode.com/). I profili citano le fonti accanto ai testi e distinguono i documenti dalle interpretazioni musicali. Progetto indipendente senza affiliazione con il gruppo.
@@ -24,13 +24,13 @@ Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `pyth
 ## Edizione ampliata
 - [Catalogo dei singoli](https://nerofrequenza101.netlify.app/singoli.html) con dati da [DM Archives](https://archives.depechemode.com/discography/singles/).
 - [Galleria](https://nerofrequenza101.netlify.app/fotografie.html) con opere di MerleEllaPatsy (CC0), Brianhphoto (CC BY-SA 4.0) e Stephen Kelly (CC BY 2.0). I [crediti](web/crediti.html) riportano gli originali.
-- [Altri siti](https://nerofrequenza101.netlify.app/siti.html) raccoglie 17 indirizzi Netlify e 13 GitHub Pages verificati il 20 dicembre 2026.
+- Il menu “Siti ufficiali” e il piè di pagina collegano direttamente Depeche Mode, DM Archives e The 12″ Singles, anche senza JavaScript.
 - Il marchio “segnale” (quadrato nero, anello chiaro e impulso rosso) è in web/logo.svg; da esso derivano web/favicon.ico (16, 32 e 48 px) e web/apple-touch-icon.png (180 px). Le immagini locali sono versionate insieme al sito. Per sincronizzare la produzione, integrare nel ramo main e controllare il commit pubblicato su Netlify.
 
-La directory Altri siti distingue 12 archivi musicali, 3 siti identitari, 4 progetti di fotografia e arti visive e 1 progetto di design e comunicazione. Ogni scheda riporta ruolo, credito e piattaforme. Aggiornare le quantità in scripts/verify.py se si aggiungono domini.
+Gli indirizzi precedenti `/siti.html` e `/siti` rimandano ai collegamenti ufficiali in fondo alla home tramite `web/_redirects`.
 
 ## Fotografia HD · 1981–2024
-La galleria riunisce 40 fotografie locali con filtri per soggetto, navigazione tramite tastiera e comandi tattili. Le schede in web/crediti.html identificano la provenienza di ogni immagine. Le fotografie promozionali storiche sono classificate PD USA da Commons. I documenti di studio esterni includono fotografie consultabili presso Getty Images e filmati ufficiali dei Depeche Mode. Le due anteprime delle Vinegar Hill Sessions sono caricate da YouTube. Non sono incluse nel conteggio delle fotografie.
+La galleria riunisce 46 fotografie locali con filtri per soggetto, navigazione tramite tastiera e comandi tattili. Le foto 41–46 documentano Hyde Park a Londra (Nir Nussbaum, CC BY-SA 2.5), Milano (nontelodiromai, CC BY 2.0), Denver (tre scatti di Julio Enriquez, CC BY 2.0) e Bologna (Dennis Radaelli, CC BY-SA 4.0). Gli originali da Wikimedia Commons sono stati convertiti in WebP senza ritaglio; solo lo scatto di Bologna è stato ridimensionato a 2560 px sul lato lungo. Le schede in web/crediti.html identificano la provenienza di ogni immagine. Le fotografie promozionali storiche sono classificate PD USA da Commons. I documenti di studio esterni includono fotografie consultabili presso Getty Images e filmati ufficiali dei Depeche Mode. Le due anteprime delle Vinegar Hill Sessions sono caricate da YouTube. Non sono incluse nel conteggio delle fotografie.
 
 ## Interfaccia fotografica
 La copertina propone quattro scatti con avanzamento manuale. Le immagini integrali restano accessibili dalla galleria e dalle schede con i rispettivi crediti. Le inquadrature della home sono ritagli di visualizzazione CSS. I file fotografici originali del sito restano invariati. Il font Oswald Bold è servito localmente in formato WOFF con il sottoinsieme latino e [licenza SIL OFL](web/oswald-OFL.txt).
