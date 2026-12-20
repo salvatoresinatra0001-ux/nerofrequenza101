@@ -12,14 +12,14 @@ I dati discografici rimandano a [DM Archives](https://archives.depechemode.com/)
 ## Fotografie
 - [Bologna 2023](https://commons.wikimedia.org/wiki/File%3ADepeche_Mode_live_at_Stadio_Renato_Dall%27Ara%2C_Bologna_-_July_16th%2C_2023_%28215502%29.jpg) di Dennis Radaelli, CC BY-SA 4.0.
 - [San Jose 2023](https://commons.wikimedia.org/wiki/File%3ADepeche_Mode_at_SAP_Center%2C_San_Jose%2C_CA_3_25_23_IMG_078_%2852841407635%29.jpg) di Stephen Kelly, CC BY 2.0.
-- Hollywood 2013 di Dave e Budapest 2006 di Szörfdeszka.hu, CC BY-SA 4.0. Crediti e collegamenti agli originali nella home.
+- Hollywood 2013 di Dave e Budapest 2006 di Szörfdeszka.hu, CC BY-SA 4.0. File storici conservati per compatibilità, sostituiti nelle pagine da immagini HD.
 Le versioni WebP sono ridimensionate e mantengono le rispettive licenze.
 
 ## Manutenzione
 Aprire web/index.html o eseguire `python3 -m http.server 8000 --directory web`. I file HTML sono statici. Aggiornare anche web/search.js quando cambiano le schede. Netlify pubblica la directory web dal ramo main dopo i controlli automatici.
 
 ## Qualità del codice
-Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `python3 scripts/verify.py` e `node --check web/search.js`. Un errore interrompe il nuovo deploy. Le verifiche visive, editoriali e dei collegamenti esterni restano separate.
+Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `python3 scripts/verify.py` e `node --check web/search.js && node --check web/gallery.js`. Un errore interrompe il nuovo deploy. Le verifiche visive, editoriali e dei collegamenti esterni restano separate.
 
 ## Edizione ampliata
 - [Catalogo dei singoli](https://nerofrequenza101.netlify.app/singoli.html) con dati da [DM Archives](https://archives.depechemode.com/discography/singles/).
@@ -28,3 +28,6 @@ Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `pyth
 - Il monogramma NF è disponibile in web/logo.svg e la favicon in web/favicon.ico. Le immagini locali sono versionate insieme al sito. Per sincronizzare la produzione, integrare nel ramo main e controllare il commit pubblicato su Netlify.
 
 La directory Altri siti distingue 12 archivi musicali, 3 siti identitari, 4 progetti di fotografia e arti visive e 1 progetto di design e comunicazione. Ogni scheda riporta ruolo, credito e piattaforme. Aggiornare le quantità in scripts/verify.py se si aggiungono domini.
+
+## Fotografia HD · 1981–2024
+La galleria riunisce 40 fotografie locali con filtri per soggetto, navigazione tramite tastiera e comandi tattili. Le schede in web/crediti.html identificano la provenienza di ogni immagine. Le fotografie promozionali storiche sono classificate PD USA da Commons. I documenti di studio esterni includono fotografie consultabili presso Getty Images e filmati ufficiali dei Depeche Mode. Le due anteprime delle Vinegar Hill Sessions sono caricate da YouTube. Non sono incluse nel conteggio delle fotografie.

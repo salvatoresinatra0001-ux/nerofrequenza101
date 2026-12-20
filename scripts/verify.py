@@ -76,6 +76,29 @@ def verify(root):
             if f"siti.html#{category}" not in doc.refs:
                 errors.append(f"{path.name} — categoria mancante {category}")
 
+    gallery = docs[root / "fotografie.html"]
+    photos = {ref for ref in gallery.refs if ref.endswith(".webp")}
+    if len(photos) != 40 or "gallery.js" not in gallery.refs:
+        errors.append("Attese 40 immagini distinte e visualizzatore fotografico")
+    for filename in sorted(photos):
+        if filename not in docs[root / "crediti.html"].refs:
+            errors.append(f"Credito mancante per {filename}")
+        photo = root / filename
+        if not photo.is_file():
+            continue
+        data = photo.read_bytes()[:30]
+        if data[12:16] == b"VP8 ":
+            dimensions = [int.from_bytes(data[n:n+2], "little") & 16383 for n in (26, 28)]
+        elif data[12:16] == b"VP8X":
+            dimensions = [1 + int.from_bytes(data[n:n+3], "little") for n in (24, 27)]
+        elif data[12:16] == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            dimensions = [1 + ((bits >> shift) & 16383) for shift in (0, 14)]
+        else:
+            errors.append(f"Formato WebP sconosciuto per {filename}")
+            continue
+        if max(dimensions) < 1280 or min(dimensions) < 720:
+            errors.append(f"Risoluzione inferiore a HD per {filename}")
     seen = set()
     todo = [home]
     while todo:
