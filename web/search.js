@@ -15,13 +15,120 @@ document.body.classList.toggle('light',localStorage.nf==='light')
 document.querySelector('header button').addEventListener('click',()=>localStorage.nf=document.body.classList.contains('light')?'light':'dark')
 }catch{}
 
-const network=document.querySelector('.network')
-document.addEventListener('click',event=>{
- if(!network.contains(event.target)||event.target.closest('.network a')) network.open=false
+;(() => {
+const header = document.querySelector('header')
+const nav = document.querySelector('nav')
+const [theme, find] = header.querySelectorAll('button')
+const dialog = document.querySelector('dialog')
+const icon = path => '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24">' + path + '</svg>'
+
+const main = document.querySelector('main')
+if (!main.id) main.id = 'contenuto'
+const skip = document.createElement('a')
+skip.href = '#' + main.id
+skip.className = 'skip'
+skip.textContent = 'Vai al contenuto'
+header.before(skip)
+theme.className = 'theme'
+theme.innerHTML = icon('<path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/><circle cx="12" cy="12" r="9"/>')
+function syncTheme(){
+  theme.title = document.body.classList.contains('light') ? 'Tema scuro' : 'Tema chiaro'
+  theme.setAttribute('aria-label',theme.title)
+}
+syncTheme()
+theme.addEventListener('click',syncTheme)
+find.className = 'find'
+find.innerHTML = icon('<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>')+'<span>Cerca</span>'
+find.setAttribute('aria-label','Cerca')
+dialog.setAttribute('aria-label','Cerca nell’archivio')
+find.addEventListener('click',()=>input.focus())
+dialog.addEventListener('click',e=>{
+  if(e.target === dialog && !dialog.matches(':hover')) dialog.close()
 })
-network.addEventListener('keydown',event=>{
- if(event.key==='Escape'){network.open=false;network.querySelector('summary').focus()}
+
+const pageKey = path => path.replace(/\/$/,'').split('/').pop().replace(/\.html$/,'') || 'index'
+const here = pageKey(location.pathname)
+const section = here.startsWith('singolo-') ? 'singoli' : here.startsWith('foto-') ? 'fotografie' : here
+const links = Object.fromEntries([...nav.querySelectorAll(':scope > a')].map(a=>[pageKey(a.getAttribute('href')),a]))
+function dropdown(name,items){
+  const block = document.createElement('details')
+  const label = document.createElement('summary')
+  const list = document.createElement('div')
+  label.textContent = name
+  list.append(...items.map(key=>links[key]))
+  block.append(label,list)
+  return block
+}
+const home = document.createElement('a')
+home.href='index.html'
+home.textContent='Home'
+links.fotografie.textContent='Fotografie'
+nav.prepend(home,dropdown('Discografia',['album','singoli','altre-uscite','brani']),
+  dropdown('La band',['storia','formazione','suono','immagini-e-cinema']),links['dal-vivo'],links.fotografie)
+nav.id='archivio-nav'
+for(const a of nav.querySelectorAll('a')){
+  const key = pageKey(a.getAttribute('href'))
+  if(key===section || section.startsWith(key+'-')) a.setAttribute('aria-current',key===here?'page':'true')
+}
+header.insertBefore(nav,theme)
+header.append(find,theme)
+const menu = document.createElement('button')
+menu.className = 'menu'
+menu.setAttribute('aria-controls',nav.id)
+menu.innerHTML = icon('<path d="M2 5h20M2 12h20M2 19h20"/>')
+header.append(menu)
+const groups = [...nav.querySelectorAll('details')]
+function closeGroups(except){
+  for(const group of groups) if(group!==except) group.open=false
+}
+function showMenu(open){
+  header.classList.toggle('expanded',open)
+  menu.setAttribute('aria-expanded',String(open))
+  menu.setAttribute('aria-label',open?'Chiudi menu':'Apri menu')
+  if(!open)closeGroups()
+}
+showMenu(false)
+menu.addEventListener('click',()=>{
+  const opening=!header.classList.contains('expanded')
+  showMenu(opening)
+  if(opening) home.focus()
 })
-network.addEventListener('focusout',event=>{
- if(event.relatedTarget&&!network.contains(event.relatedTarget))network.open=false
+document.addEventListener('click',e=>{
+  if(e.target.closest('summary'))closeGroups(e.target.closest('details'))
+  else if(!header.contains(e.target) || e.target.closest('a, .find, .theme'))showMenu(false)
 })
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape' || dialog.open)return
+  const group=groups.find(d=>d.open)
+  if(group){
+    group.open=false
+    group.querySelector('summary').focus()
+  }else if(header.classList.contains('expanded')){
+    showMenu(false)
+    menu.focus()
+  }
+})
+header.addEventListener('focusout',e=>{
+  if(e.relatedTarget && !header.contains(e.relatedTarget)) showMenu(false)
+  else if(e.relatedTarget)closeGroups(e.relatedTarget.closest('details'))
+})
+header.classList.add('masthead')
+
+const controls = document.querySelector('.controls')
+if(controls){
+  const frames = [...document.querySelectorAll('.slide')]
+  let current = 0
+  function move(step){
+    current = (current+step+frames.length)%frames.length
+    frames.forEach((frame,i)=>frame.hidden=i!==current)
+    controls.querySelector('b').textContent=String(current+1).padStart(2,'0')
+    controls.style.setProperty('--position',current)
+    controls.querySelector('.sr').textContent=frames[current].querySelector('img').alt
+  }
+  controls.querySelectorAll('button').forEach((btn,i)=>{
+    btn.innerHTML=icon('<path d="M3 12h18m-8-8 8 8-8 8"/>')
+    btn.addEventListener('click',()=>move(i?1:-1))
+  })
+  controls.hidden=false
+}
+})()

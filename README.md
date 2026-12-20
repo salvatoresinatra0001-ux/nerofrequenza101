@@ -31,3 +31,8 @@ La directory Altri siti distingue 12 archivi musicali, 3 siti identitari, 4 prog
 
 ## Fotografia HD · 1981–2024
 La galleria riunisce 40 fotografie locali con filtri per soggetto, navigazione tramite tastiera e comandi tattili. Le schede in web/crediti.html identificano la provenienza di ogni immagine. Le fotografie promozionali storiche sono classificate PD USA da Commons. I documenti di studio esterni includono fotografie consultabili presso Getty Images e filmati ufficiali dei Depeche Mode. Le due anteprime delle Vinegar Hill Sessions sono caricate da YouTube. Non sono incluse nel conteggio delle fotografie.
+
+## Interfaccia fotografica
+La copertina propone quattro scatti con avanzamento manuale. Le immagini integrali restano accessibili dalla galleria e dalle schede con i rispettivi crediti. Le inquadrature della home sono ritagli di visualizzazione CSS. I file fotografici originali del sito restano invariati. Il font Oswald Bold è servito localmente in formato WOFF con il sottoinsieme latino e [licenza SIL OFL](web/oswald-OFL.txt).
+
+La testata condivisa in web/search.js raggruppa le voci HTML in Discografia e La band e mantiene i collegamenti originali quando JavaScript è disattivato. Eseguire anche `node --check web/gallery.js`. Provare le frecce della copertina, il menu da tastiera, la ricerca, i filtri nella galleria e il ritorno alla pagina dopo la chiusura del visualizzatore a 390 e 1440 pixel in entrambi i temi.
