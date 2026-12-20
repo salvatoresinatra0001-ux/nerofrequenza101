@@ -25,7 +25,7 @@ Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `pyth
 - [Catalogo dei singoli](https://nerofrequenza101.netlify.app/singoli.html) con dati da [DM Archives](https://archives.depechemode.com/discography/singles/).
 - [Galleria](https://nerofrequenza101.netlify.app/fotografie.html) con opere di MerleEllaPatsy (CC0), Brianhphoto (CC BY-SA 4.0) e Stephen Kelly (CC BY 2.0). I [crediti](web/crediti.html) riportano gli originali.
 - [Altri siti](https://nerofrequenza101.netlify.app/siti.html) raccoglie 17 indirizzi Netlify e 13 GitHub Pages verificati il 20 dicembre 2026.
-- Il monogramma NF è disponibile in web/logo.svg e la favicon in web/favicon.ico. Le immagini locali sono versionate insieme al sito. Per sincronizzare la produzione, integrare nel ramo main e controllare il commit pubblicato su Netlify.
+- Il marchio “segnale” (quadrato nero, anello chiaro e impulso rosso) è in web/logo.svg; da esso derivano web/favicon.ico (16, 32 e 48 px) e web/apple-touch-icon.png (180 px). Le immagini locali sono versionate insieme al sito. Per sincronizzare la produzione, integrare nel ramo main e controllare il commit pubblicato su Netlify.
 
 La directory Altri siti distingue 12 archivi musicali, 3 siti identitari, 4 progetti di fotografia e arti visive e 1 progetto di design e comunicazione. Ogni scheda riporta ruolo, credito e piattaforme. Aggiornare le quantità in scripts/verify.py se si aggiungono domini.
 
