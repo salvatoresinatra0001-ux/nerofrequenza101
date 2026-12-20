@@ -77,8 +77,8 @@ def verify(root):
     source = (root / "search.js").read_text(encoding="utf-8")
     entries, _ = json.JSONDecoder().raw_decode(source.split("const entries=", 1)[1].lstrip())
     indexed = [root / row[1] for row in entries]
-    if len(docs) != 101 or len(indexed) != 92 or len(set(indexed)) != 92:
-        errors.append(f"Attese 101 pagine e 92 schede distinte, trovate {len(docs)} e {len(set(indexed))}")
+    if len(docs) != 177 or len(indexed) != 168 or len(set(indexed)) != 168:
+        errors.append(f"Attese 177 pagine e 168 schede distinte, trovate {len(docs)} e {len(set(indexed))}")
     for path in set(indexed) - docs.keys():
         errors.append(f"Risultato di ricerca inesistente {path.name}")
     if errors:

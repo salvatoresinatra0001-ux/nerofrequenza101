@@ -1,10 +1,10 @@
 # Nerofrequenza 101
-Nerofrequenza 101 — Archivio italiano indipendente sui Depeche Mode, a cura di Salvatore Sinatra. 101 pagine in otto sezioni con discografia, guide all’ascolto, formazione, storia, cinema, suono e concerti. Fotografie live con licenze Creative Commons, ricerca locale e tema chiaro/scuro. Sito statico HTML, CSS e JavaScript su Netlify.
+Nerofrequenza 101 — Archivio italiano indipendente sui Depeche Mode, a cura di Salvatore Sinatra. 177 pagine con otto sezioni storiche, archivio dei singoli e galleria HD con discografia, guide all’ascolto, formazione, storia, cinema, suono e concerti. Fotografie live con licenze Creative Commons, ricerca locale e tema chiaro/scuro. Sito statico HTML, CSS e JavaScript su Netlify.
 
 [Visita il sito](https://nerofrequenza101.netlify.app/)
 
 ## Contenuti
-La homepage e gli otto indici collegano 92 schede. Le 27 edizioni discografiche comprendono 15 album di studio e 12 raccolte, remix e dischi dal vivo. Completano l’archivio 30 guide ai brani, sette capitoli storici, cinque profili, otto saggi visivi, dieci voci sul suono e cinque schede live.
+La homepage e gli otto indici originali collegano 168 pagine ricercabili. Oltre alle 92 schede iniziali, il sito include un indice dei singoli, cinque capitoli per decennio, 64 schede con 188 edizioni selezionate, quattro pagine fotografiche, la directory e il colophon. Le 27 edizioni discografiche comprendono 15 album di studio e 12 raccolte, remix e dischi dal vivo. Completano l’archivio 30 guide ai brani, sette capitoli storici, cinque profili, otto saggi visivi, dieci voci sul suono e cinque schede live.
 
 ## Redazione e fonti
 I dati discografici rimandano a [DM Archives](https://archives.depechemode.com/). I profili citano le fonti accanto ai testi e distinguono i documenti dalle interpretazioni musicali. Progetto indipendente senza affiliazione con il gruppo.
@@ -20,3 +20,9 @@ Aprire web/index.html o eseguire `python3 -m http.server 8000 --directory web`. 
 
 ## Qualità del codice
 Prima di ogni intervento applicare il [prompt master](AGENTS.md). Eseguire `python3 scripts/verify.py` e `node --check web/search.js`. Un errore interrompe il nuovo deploy. Le verifiche visive, editoriali e dei collegamenti esterni restano separate.
+
+## Edizione ampliata
+- [Catalogo dei singoli](https://nerofrequenza101.netlify.app/singoli.html) con dati da [DM Archives](https://archives.depechemode.com/discography/singles/).
+- [Galleria](https://nerofrequenza101.netlify.app/fotografie.html) con opere di MerleEllaPatsy (CC0), Brianhphoto (CC BY-SA 4.0) e Stephen Kelly (CC BY 2.0). I [crediti](web/crediti.html) riportano gli originali.
+- [Altri siti](https://nerofrequenza101.netlify.app/siti.html) raccoglie 17 indirizzi Netlify e 13 GitHub Pages verificati il 20 dicembre 2026.
+- Il monogramma NF è disponibile in web/logo.svg e la favicon in web/favicon.ico. Le immagini locali sono versionate insieme al sito. Per sincronizzare la produzione, integrare nel ramo main e controllare il commit pubblicato su Netlify.
