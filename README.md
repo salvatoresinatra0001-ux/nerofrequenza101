@@ -1,1 +1,19 @@
-# nerofrequenza101
+# Nerofrequenza 101
+Nerofrequenza 101 — Archivio italiano indipendente sui Depeche Mode, a cura di Salvatore Sinatra. 101 pagine in otto sezioni con discografia, guide all’ascolto, formazione, storia, cinema, suono e concerti. Fotografie live con licenze Creative Commons, ricerca locale e tema chiaro/scuro. Sito statico HTML, CSS e JavaScript su Netlify.
+
+[Visita il sito](https://nerofrequenza101.netlify.app/)
+
+## Contenuti
+La homepage e gli otto indici collegano 92 schede. Le 27 edizioni discografiche comprendono 15 album di studio e 12 raccolte, remix e dischi dal vivo. Completano l’archivio 30 guide ai brani, sette capitoli storici, cinque profili, otto saggi visivi, dieci voci sul suono e cinque schede live.
+
+## Redazione e fonti
+I dati discografici rimandano a [DM Archives](https://archives.depechemode.com/). I profili citano le fonti accanto ai testi e distinguono i documenti dalle interpretazioni musicali. Progetto indipendente senza affiliazione con il gruppo.
+
+## Fotografie
+- [Bologna 2023](https://commons.wikimedia.org/wiki/File%3ADepeche_Mode_live_at_Stadio_Renato_Dall%27Ara%2C_Bologna_-_July_16th%2C_2023_%28215502%29.jpg) di Dennis Radaelli, CC BY-SA 4.0.
+- [San Jose 2023](https://commons.wikimedia.org/wiki/File%3ADepeche_Mode_at_SAP_Center%2C_San_Jose%2C_CA_3_25_23_IMG_078_%2852841407635%29.jpg) di Stephen Kelly, CC BY 2.0.
+- Hollywood 2013 di Dave e Budapest 2006 di Szörfdeszka.hu, CC BY-SA 4.0. Crediti e collegamenti agli originali nella home.
+Le versioni WebP sono ridimensionate e mantengono le rispettive licenze.
+
+## Manutenzione
+Aprire web/index.html o eseguire `python3 -m http.server 8000 --directory web`. I file HTML sono statici. Aggiornare anche web/search.js quando cambiano le schede. Netlify pubblica la directory web dal ramo main senza compilazione.
