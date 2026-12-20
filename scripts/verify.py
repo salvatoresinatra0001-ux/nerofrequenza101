@@ -64,6 +64,18 @@ def verify(root):
                 if url.fragment and unquote(url.fragment) not in docs[target].ids:
                     errors.append(f"{path.name} — ancora mancante {ref}")
 
+    directory = docs[root / "siti.html"]
+    for domain, expected in ((".netlify.app", 17), (".github.io", 13)):
+        links = [u for u in directory.refs if (urlsplit(u).hostname or "").endswith(domain)]
+        if len(links) != expected or len(set(links)) != expected:
+            errors.append(f"Directory — attesi {expected} indirizzi distinti su {domain}")
+    for path, doc in docs.items():
+        if doc.refs.count("search.js") != 1:
+            errors.append(f"{path.name} — script di ricerca assente o duplicato")
+        for category in ("musica", "identita", "fotografia", "design", "attribuzioni"):
+            if f"siti.html#{category}" not in doc.refs:
+                errors.append(f"{path.name} — categoria mancante {category}")
+
     seen = set()
     todo = [home]
     while todo:
